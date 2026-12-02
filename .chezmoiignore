@@ -4,11 +4,19 @@ install.sh
 .config/throw/throw.env
 **/__pycache__
 
-{{ if not .gui }}
+{{ $leaves := index .profiles .profile -}}
+{{ if not (has "hyprland" $leaves) }}
 .config/hypr
+{{ end -}}
+{{ if not (has "niri" $leaves) }}
+.config/niri
+{{ end -}}
+{{ if not (has "terminal" $leaves) }}
 .config/kitty
+{{ end -}}
+{{ if not (has "noctalia" $leaves) }}
 .config/noctalia
-{{ end }}
+{{ end -}}
 
 {{ if ne .chezmoi.hostname "optiplex" }}
 .local/bin/hypr-env
