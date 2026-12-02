@@ -1,13 +1,32 @@
 packages:
   arch:
-    common: [bash-completion, starship, tmux, neovim, lazygit, starship,
-             fzf, tree, which, tar, 7zip, unzip, zip, curl, ufw,
-             fastfetch, python, uv, just, wakeonlan, less,
-             make, gawk, git]
-    gui: [hyprland, kitty, wf-recorder, firefox]
+    core:       [bash-completion, starship, tmux, neovim, fzf, tree, which, tar,
+                 7zip, unzip, zip, curl, wget, python, uv, just, less, make, gawk,
+                 git, zoxide]
+    cli-extras: [eza, ripgrep, yazi, btop, fastfetch, lazygit]
+    network:    [wakeonlan, tailscale, ufw]
+    wayland:    [wl-clipboard, wf-recorder]
+    terminal:   [kitty]
+    browser:    [firefox]
+    noctalia:   [noctalia-shell]   # AUR
+    niri:       [niri]
+    hyprland:   [hyprland]
   fedora:
-    common: [bash-completion, starship, tmux, neovim, lazygit, starship,
-             fzf, tree, which, tar, p7zip, p7zip-plugins, unzip, zip, curl, firewalld,
-             fastfetch, python3, uv, just, wakeonlan, less,
-             make, gawk, git]
-    gui: [hyprland, kitty, wf-recorder, firefox]
+    core:       [bash-completion, starship, tmux, neovim, fzf, tree, which, tar,
+                 p7zip, p7zip-plugins, unzip, zip, curl, wget, python3, uv, just,
+                 less, make, gawk, git, zoxide]
+    cli-extras: [eza, ripgrep, yazi, btop, fastfetch, lazygit]
+    network:    [wakeonlan, tailscale, firewalld]
+    wayland:    [wl-clipboard, wf-recorder]
+    terminal:   [kitty]
+    browser:    [firefox]
+    noctalia:   [noctalia-shell]   # COPR
+    niri:       [niri]             # maybe COPR
+    hyprland:   [hyprland]
+
+profiles:
+  none:     []
+  core:     [core]
+  tty:      [core, cli-extras, network]
+  niri:     [core, cli-extras, network, wayland, terminal, browser, noctalia, niri]
+  hyprland: [core, cli-extras, network, wayland, terminal, browser, noctalia, hyprland]
