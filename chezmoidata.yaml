@@ -1,0 +1,37 @@
+# Leaf groups: name -> package list (per distro).
+# Profiles (below) are bundles that reference these leaf names.
+packages:
+  arch:
+    core:       [bash-completion, starship, tmux, neovim, fzf, tree, which, tar,
+                 7zip, unzip, zip, curl, wget, python, uv, just, less, make, gawk,
+                 git, zoxide]
+    cli-extras: [eza, ripgrep, yazi, btop, fastfetch, lazygit]
+    network:    [wakeonlan, tailscale, ufw]
+    wayland:    [wl-clipboard, wf-recorder]
+    terminal:   [kitty]
+    browser:    [firefox]
+    noctalia:   [noctalia-shell]   # AUR - needs an AUR helper / repo (see note)
+    niri:       [niri]
+    hyprland:   [hyprland]
+  fedora:
+    core:       [bash-completion, starship, tmux, neovim, fzf, tree, which, tar,
+                 p7zip, p7zip-plugins, unzip, zip, curl, wget, python3, uv, just,
+                 less, make, gawk, git, zoxide]
+    cli-extras: [eza, ripgrep, yazi, btop, fastfetch, lazygit]
+    network:    [wakeonlan, tailscale, firewalld]
+    wayland:    [wl-clipboard, wf-recorder]
+    terminal:   [kitty]
+    browser:    [firefox]
+    noctalia:   [noctalia-shell]   # COPR - needs the repo enabled (see note)
+    niri:       [niri]             # may need a COPR on older Fedora
+    hyprland:   [hyprland]
+
+# Profiles: the single thing the user picks at setup.
+# Each is an explicit list of leaf-group names (core is NOT implicit, so
+# "none" can genuinely install nothing).
+profiles:
+  none:     []
+  core:     [core]
+  tty:      [core, cli-extras, network]
+  niri:     [core, cli-extras, network, wayland, terminal, browser, noctalia, niri]
+  hyprland: [core, cli-extras, network, wayland, terminal, browser, noctalia, hyprland]

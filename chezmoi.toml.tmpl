@@ -1,0 +1,7 @@
+{{- $profile := promptChoiceOnce . "profile" "Profile" (list "none" "core" "tty" "niri" "hyprland") -}}
+
+[data]
+  profile = {{ $profile | quote }}
+
+[git]
+  commitMessageTemplate = '{{ "{{" }} promptString "Commit message" {{ "}}" }}'

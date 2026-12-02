@@ -1,0 +1,30 @@
+README.md
+
+install.sh
+.config/throw/throw.env
+**/__pycache__
+
+{{ $leaves := index .profiles .profile -}}
+{{ if not (has "hyprland" $leaves) }}
+.config/hypr
+{{ end -}}
+{{ if not (has "niri" $leaves) }}
+.config/niri
+{{ end -}}
+{{ if not (has "terminal" $leaves) }}
+.config/kitty
+{{ end -}}
+{{ if not (has "noctalia" $leaves) }}
+.config/noctalia
+{{ end -}}
+
+{{ if ne .chezmoi.hostname "optiplex" }}
+.local/bin/hypr-env
+.local/bin/throw
+.local/lib/throw
+.local/bin/cfg-menu
+.config/systemd/user/keepalive.timer
+.config/systemd/user/keepalive.service
+.config/systemd/user/throw.service
+Audio/keepalive.wav
+{{ end }}
