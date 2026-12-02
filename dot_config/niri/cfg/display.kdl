@@ -1,10 +1,21 @@
 // ────────────── Output Configuration ──────────────
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs
-// Run `niri msg outputs` for display names. Remove "/-" to enable.
+//
+// Run `niri msg outputs` on a host to get
+// its connector name and available modes. Remove "/-" to enable a block.
 
-/-output "eDP-1" {
-    mode "1920x1080@120.030"
-    scale 1.5
+// ideapad
+output "eDP-1" {
+    mode "1366x768@60.003"
+    scale 1
     transform "normal"
-    position x=1280 y=0
+    position x=0 y=0
+}
+
+// optiplex
+output "HDMI-A-1" {
+    mode "1920x1080@120.000"
+    scale 1
+    transform "normal"
+    position x=0 y=0
 }
