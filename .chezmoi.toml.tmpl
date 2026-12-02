@@ -1,14 +1,7 @@
-{{- $install := promptBoolOnce . "installPackages" "Install packages via the system package manager" true -}}
-{{- $type := promptChoiceOnce . "type" "Device type" (list "desktop" "laptop" "server") -}}
-{{- $gitUser := promptStringOnce . "gitUser" "Git username" -}}
-{{- $gitEmail := promptStringOnce . "gitEmail" "Git email" -}}
+{{- $profile := promptChoiceOnce . "profile" "Profile" (list "none" "core" "tty" "niri" "hyprland") -}}
 
 [data]
-  installPackages = {{ $install }}
-  type = {{ $type | quote }}
-  gui = {{ ne $type "server" }}
-  gitUser = {{ $gitUser | quote }}
-  gitEmail = {{ $gitEmail | quote }}
+  profile = {{ $profile | quote }}
 
 [git]
   commitMessageTemplate = '{{ "{{" }} promptString "Commit message" {{ "}}" }}'
