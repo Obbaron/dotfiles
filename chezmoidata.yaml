@@ -10,7 +10,7 @@ packages:
     wayland:    [wl-clipboard, wf-recorder]
     terminal:   [kitty]
     browser:    [firefox]
-    noctalia:   [noctalia-shell]   # AUR - needs an AUR helper / repo (see note)
+    noctalia:   [noctalia]
     niri:       [niri]
     hyprland:   [hyprland]
   fedora:
