@@ -1,0 +1,13 @@
+id = "you/window-controls"
+name = "Window Controls"
+version = "1.0.0"
+plugin_api = 24
+min_noctalia = "5.0.0"
+author = "you"
+description = "Focused-window title with close / fullscreen / float buttons (niri)."
+icon = "window"
+tags = ["Bar"]
+
+[[widget]]
+id = "controls"
+entry = "widget.luau"
